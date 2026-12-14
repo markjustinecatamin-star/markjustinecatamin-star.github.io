@@ -3,146 +3,323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mark Justine G. Catamin — Official Profile</title>
-  <meta name="description" content="Official profile of Mark Justine G. Catamin — Senior High School Class Salutatorian, West Visayas State University student, writer, and visual artist.">
-  <meta name="keywords" content="Mark Justine G. Catamin, Mark Justine Catamin, West Visayas State University, Class Salutatorian, Campus Journalist, Iloilo City">
-  
+  <title>Mark Justine G. Catamin — Writer, Journalist &amp; Visual Artist</title>
+  <meta name="description" content="Official digital headquarters of Mark Justine G. Catamin — Writer, Campus Journalist, Visual Artist, and Senior High School Class Salutatorian at West Visayas State University.">
+  <meta name="keywords" content="Mark Justine G. Catamin, Mark Justine Catamin, Quotes by Mark Justine G. Catamin, West Visayas State University, Writer, Campus Journalist, Iloilo City">
+
+  <!-- Open Graph / Social Media Preview -->
+  <meta property="og:title" content="Mark Justine G. Catamin — Official Profile">
+  <meta property="og:description" content="Writer, campus journalist, and visual artist at West Visayas State University.">
+  <meta property="og:image" content="https://github.io">
+  <meta property="og:url" content="https://github.io">
+  <meta property="og:type" content="profile">
+
+  <!-- Google Knowledge Panel & Authorship Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Mark Justine G. Catamin",
     "alternateName": "Mark Justine Catamin",
+    "image": "https://github.io",
+    "jobTitle": "Writer, Campus Journalist & Visual Artist",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "West Visayas State University"
     },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Iloilo City",
-      "addressCountry": "Philippines"
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Iloilo City, Philippines"
     },
     "email": "mailto:markjustine.catamin@wvsu.edu.ph",
-    "url": "https://github.io"
+    "url": "https://github.io",
+    "sameAs": [
+      "https://github.com"
+    ]
   }
   </script>
 
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --accent: #0f4c81;
-      --border: #e2e8f0;
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0f3d68;
+      --border: #e5e7eb;
     }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
       margin: 0;
-      padding: 40px 20px;
+      transition: background 0.25s, color 0.25s;
     }
-    .container {
-      max-width: 720px;
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 960px;
       margin: 0 auto;
     }
-    header, section {
-      background: var(--card);
-      padding: 32px;
-      border-radius: 12px;
+    .theme-btn {
+      background: none;
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 0.8rem;
     }
-    h1 {
-      margin: 0 0 6px 0;
-      font-size: 2rem;
-      color: var(--accent);
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
     }
-    .tagline {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin: 0 0 20px 0;
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      margin-bottom: 44px;
     }
-    blockquote {
-      margin: 20px 0;
-      padding: 16px 20px;
-      background: #f1f5f9;
-      border-left: 4px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      font-style: italic;
-      color: #0f172a;
+    .hero-text { flex: 1; }
+    .portrait-wrap {
+      flex-shrink: 0;
+      width: 190px;
+      height: 230px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
     }
-    blockquote cite {
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      margin-top: 8px;
-      font-style: normal;
-      font-size: 0.9rem;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--muted);
-    }
-    h2 {
-      margin-top: 0;
-      font-size: 1.25rem;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
       color: var(--accent);
-    }
-    ul {
-      padding-left: 20px;
-      margin: 0;
-    }
-    li {
       margin-bottom: 10px;
     }
-    .contact-btn {
-      display: inline-block;
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 24px 0;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-outline {
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
       background: var(--accent);
       color: #fff;
-      text-decoration: none;
-      padding: 9px 18px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      margin-top: 8px;
+      border: 1px solid var(--accent);
     }
-    footer {
-      text-align: center;
+    [data-theme="dark"] .btn-primary { color: #0b0f17; }
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .featured-quote {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 28px 32px;
+      border-radius: 8px;
+      margin-bottom: 56px;
+    }
+    .featured-quote p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      margin: 0 0 14px 0;
+    }
+    .quote-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
       color: var(--muted);
+    }
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      margin: 0 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section { margin-bottom: 56px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 8px;
+    }
+    .card-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card h3 { margin: 0 0 8px 0; font-size: 1.05rem; }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-info { padding: 14px 16px; }
+    .gallery-info h4 { margin: 0 0 4px 0; font-size: 0.98rem; }
+    .gallery-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .feed-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px 26px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .feed-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .feed-item h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
       font-size: 0.85rem;
-      margin-top: 24px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    /* Press Kit Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 12px;
+    }
+    .modal h3 { margin-top: 0; font-family: 'Playfair Display', serif; }
+    .bio-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) {
+      .hero { flex-direction: column-reverse; align-items: flex-start; }
+      .portrait-wrap { width: 150px; height: 180px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Mark Justine G. Catamin</h1>
-      <p class="tagline">Student at West Visayas State University • Writer, Campus Journalist &amp; Visual Artist</p>
-      
-      <blockquote>
-        “Much is given to him who seeks wisdom; much is required of him who bears it.”
-        <cite>— Mark Justine G. Catamin</cite>
-      </blockquote>
+  <div class="topbar">
+    <span id="live-status">Iloilo City, Philippines • Loading live feed...</span>
+    <button class="theme-btn" id="theme-toggle">Dark Mode</button>
+  </div>
 
-      <p>I am a college student at <strong>West Visayas State University</strong> in Iloilo City, Philippines, with a passion for writing, campus journalism, editorial cartooning, and visual arts.</p>
-      <a class="contact-btn" href="mailto:markjustine.catamin@wvsu.edu.ph">Contact via Email</a>
-    </header>
-
-    <section>
-      <h2>Selected Highlights</h2>
-      <ul>
-        <li><strong>Senior High School Class Salutatorian</strong> — Graduated With High Honors</li>
-        <li><strong>Campus Journalism &amp; Writing</strong> — Multi-awarded winner in Column, News, Science, and Sports Writing (MAC JOURN 2024; DSPC 2023 Placer)</li>
-        <li><strong>Visual Arts &amp; Multimedia</strong> — Champion &amp; Regional Placer in Editorial Cartooning, Poster Making, and Short Film Making</li>
-        <li><strong>University Engagement</strong> — Active participant in West Visayas State University academic and cultural events (PASUC NCAF 2026, CICT Fundays)</li>
-      </ul>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Official Digital Headquarters</div>
+        <h1>Mark Justine G. Catamin</h1>
+        <p class="lead">Writer, campus journalist, and visual artist at <strong>West Visayas State University</strong>. Exploring wisdom, storytelling, and creative leadership from the Philippines.</p>
+        <div class="actions">
+          <a class="btn-primary" href="mailto:markjustine.catamin@wvsu.edu.ph">Press &amp; Inquiries</a>
+          <button class="btn-outline" onclick="openPressKit()">Official Press Bio</button>
+          <button class="btn-outline" onclick="downloadVCard()">Save Contact (.vcf)</button>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img src="portrait.jpg" alt="Portrait of Mark Justine G. Catamin" onerror="this.src='https://ui-avatars.com'">
+      </div>
     </section>
 
-    <footer>
-      &copy; 2026 Mark Justine G. Catamin. All rights reserved.
-    </footer>
-  </div>
-</body>
-</html>
+    <div class="featured-quote">
+      <p>“Much is given to him who seeks wisdom; much is required of him who bears it.”</p>
+      <div class="quote-footer">
