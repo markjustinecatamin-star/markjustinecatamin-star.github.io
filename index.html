@@ -1,18 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mark Justine G. Catamin — Writer, Journalist &amp; Visual Artist</title>
+  <title>Mark Justine G. Catamin — Official Digital Headquarters</title>
   <meta name="description" content="Official digital headquarters of Mark Justine G. Catamin — Writer, Campus Journalist, Visual Artist, and Senior High School Class Salutatorian at West Visayas State University.">
-  <meta name="keywords" content="Mark Justine G. Catamin, Mark Justine Catamin, Quotes by Mark Justine G. Catamin, West Visayas State University, Writer, Campus Journalist, Iloilo City">
+  <meta name="keywords" content="Mark Justine G. Catamin, Mark Justine Catamin, West Visayas State University, Campus Journalist, Visual Artist, Iloilo City">
 
-  <!-- Open Graph / Social Media Preview -->
-  <meta property="og:title" content="Mark Justine G. Catamin — Official Profile">
-  <meta property="og:description" content="Writer, campus journalist, and visual artist at West Visayas State University.">
-  <meta property="og:image" content="https://github.io">
-  <meta property="og:url" content="https://github.io">
-  <meta property="og:type" content="profile">
+  <!-- Hardened Security Policy (Prevents XSS & Unauthorized Scripts) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://tailwindcss.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; img-src 'self' data: https://githubusercontent.com; connect-src 'self' https://github.com https://open-meteo.com https://dummyjson.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- Google Knowledge Panel & Authorship Schema -->
   <script type="application/ld+json">
@@ -21,8 +18,8 @@
     "@type": "Person",
     "name": "Mark Justine G. Catamin",
     "alternateName": "Mark Justine Catamin",
-    "image": "https://github.io",
     "jobTitle": "Writer, Campus Journalist & Visual Artist",
+    "image": "https://github.io",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "West Visayas State University"
@@ -34,292 +31,156 @@
     "email": "mailto:markjustine.catamin@wvsu.edu.ph",
     "url": "https://github.io",
     "sameAs": [
+      "https://linkedin.com",
+      "https://instagram.com",
       "https://github.com"
     ]
   }
   </script>
 
+  <script src="https://tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
-    :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --accent: #0f3d68;
-      --border: #e5e7eb;
-    }
-    [data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #111827;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --border: #1f2937;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      margin: 0;
-      transition: background 0.25s, color 0.25s;
-    }
-    .topbar {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .theme-btn {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 36px;
-      margin-bottom: 44px;
-    }
-    .hero-text { flex: 1; }
-    .portrait-wrap {
-      flex-shrink: 0;
-      width: 190px;
-      height: 230px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
-    }
-    .portrait-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      line-height: 1.15;
-      margin: 0 0 14px 0;
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      font-size: 1.08rem;
-      color: var(--muted);
-      margin: 0 0 24px 0;
-    }
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-primary, .btn-outline {
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-weight: 500;
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: 1px solid var(--accent);
-    }
-    [data-theme="dark"] .btn-primary { color: #0b0f17; }
-    .btn-outline {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .featured-quote {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      padding: 28px 32px;
-      border-radius: 8px;
-      margin-bottom: 56px;
-    }
-    .featured-quote p {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.32rem;
-      font-style: italic;
-      margin: 0 0 14px 0;
-    }
-    .quote-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .copy-btn {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-    h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.6rem;
-      margin: 0 0 20px 0;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .section { margin-bottom: 56px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 22px;
-      border-radius: 8px;
-    }
-    .card-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .card h3 { margin: 0 0 8px 0; font-size: 1.05rem; }
-    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .gallery-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .gallery-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      display: block;
-    }
-    .gallery-info { padding: 14px 16px; }
-    .gallery-info h4 { margin: 0 0 4px 0; font-size: 0.98rem; }
-    .gallery-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
-    .feed-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 22px 26px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-    .feed-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .feed-item h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    /* Press Kit Modal */
-    .modal-backdrop {
-      display: none;
+    #bg-canvas {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      max-width: 540px;
       width: 100%;
-      padding: 28px;
-      border-radius: 12px;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
-    .modal h3 { margin-top: 0; font-family: 'Playfair Display', serif; }
-    .bio-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 680px) {
-      .hero { flex-direction: column-reverse; align-items: flex-start; }
-      .portrait-wrap { width: 150px; height: 180px; }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
   </style>
 </head>
-<body>
-  <div class="topbar">
-    <span id="live-status">Iloilo City, Philippines • Loading live feed...</span>
-    <button class="theme-btn" id="theme-toggle">Dark Mode</button>
-  </div>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-600 selection:text-white">
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-text">
-        <div class="eyebrow">Official Digital Headquarters</div>
-        <h1>Mark Justine G. Catamin</h1>
-        <p class="lead">Writer, campus journalist, and visual artist at <strong>West Visayas State University</strong>. Exploring wisdom, storytelling, and creative leadership from the Philippines.</p>
-        <div class="actions">
-          <a class="btn-primary" href="mailto:markjustine.catamin@wvsu.edu.ph">Press &amp; Inquiries</a>
-          <button class="btn-outline" onclick="openPressKit()">Official Press Bio</button>
-          <button class="btn-outline" onclick="downloadVCard()">Save Contact (.vcf)</button>
+  <!-- Interactive Graphic Design Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Live Dateline & Controls -->
+  <header class="relative z-10 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/70 glass-card sticky top-0">
+    <div class="max-w-5xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-slate-600 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="live-telemetry">Iloilo City, PH • Syncing live telemetry...</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="gh-live-badge" class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300">Verified Creator</span>
+        <button id="theme-toggle" type="button" class="px-3 py-1 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-5xl mx-auto px-5 pt-12 pb-24">
+
+    <!-- Hero Section -->
+    <section class="grid md:grid-cols-12 gap-8 items-center mb-16">
+      <div class="md:col-span-8 space-y-5">
+        <p id="cms-eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">Official Digital Headquarters</p>
+        <h1 id="cms-name" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+          Mark Justine G. Catamin
+        </h1>
+        <p id="cms-headline" class="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300">
+          Writer, Campus Journalist &amp; Visual Artist
+        </p>
+        <p id="cms-bio" class="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+          College student at West Visayas State University in Iloilo City, Philippines. Exploring wisdom, storytelling, editorial illustration, and creative leadership.
+        </p>
+
+        <!-- Dynamic Social & Contact Links -->
+        <div class="pt-2 flex flex-wrap items-center gap-3" id="cms-actions">
+          <a id="cms-email" href="mailto:markjustine.catamin@wvsu.edu.ph" class="px-5 py-2.5 rounded-lg bg-sky-800 hover:bg-sky-700 text-white font-medium text-sm shadow-sm transition">
+            Press &amp; Inquiries
+          </a>
+          <div id="cms-socials" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
-      <div class="portrait-wrap">
-        <img src="portrait.jpg" alt="Portrait of Mark Justine G. Catamin" onerror="this.src='https://ui-avatars.com'">
+
+      <!-- Portrait Frame -->
+      <div class="md:col-span-4 flex justify-center md:justify-end">
+        <div class="relative group w-60 h-60 sm:w-68 sm:h-68">
+          <div class="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-sky-600 via-indigo-500 to-amber-400 opacity-60 blur group-hover:opacity-90 transition duration-500"></div>
+          <img id="cms-portrait" src="portrait.jpg.webp" alt="Mark Justine G. Catamin" class="relative w-full h-full object-cover rounded-2xl border-2 border-white dark:border-slate-800 shadow-xl bg-slate-200 dark:bg-slate-800">
+        </div>
       </div>
     </section>
 
-    <div class="featured-quote">
-      <p>“Much is given to him who seeks wisdom; much is required of him who bears it.”</p>
-      <div class="quote-footer">
+    <!-- Signature Quote Banner -->
+    <section class="mb-16">
+      <div class="p-7 sm:p-9 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 border-l-4 border-l-sky-700 dark:border-l-sky-400 shadow-sm">
+        <blockquote id="cms-quote" class="font-serif italic text-xl sm:text-2xl leading-relaxed mb-4">
+          “Much is given to him who seeks wisdom; much is required of him who bears it.”
+        </blockquote>
+        <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+          <span class="font-semibold text-slate-700 dark:text-slate-300">— Mark Justine G. Catamin</span>
+          <button id="copy-quote-btn" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition">
+            Copy Quote
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights & Recognition Grid -->
+    <section class="mb-16">
+      <div class="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Milestones &amp; Recognition</h2>
+        <span class="text-xs uppercase tracking-wider text-slate-400">Verified Record</span>
+      </div>
+      <div id="cms-highlights" class="grid sm:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Live Dispatches (GitHub Issues CMS) & Philosophy Pulse API -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8">
+        <div class="flex items-center justify-between mb-5 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Live Dispatches &amp; Writings</h2>
+          <span class="text-xs text-sky-700 dark:text-sky-400 font-medium">Live API Feed</span>
+        </div>
+        <div id="live-dispatches" class="space-y-4">
+          <div class="p-6 rounded-xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 text-sm text-slate-500">
+            Loading live publications...
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar: Live Philosophy API & Creator Telemetry -->
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">Daily Wisdom API</span>
+            <button id="refresh-wisdom" type="button" class="text-xs underline text-slate-500 hover:text-sky-600">New</button>
+          </div>
+          <p id="api-wisdom-text" class="font-serif italic text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-2">
+            “Wisdom begins in wonder.”
+          </p>
+          <p id="api-wisdom-author" class="text-xs text-slate-500">— Socrates</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-3">Live Network Status</span>
+          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400" id="api-stats-list">
+            <li>• Domain: markjustinecatamin-star.github.io</li>
+            <li>• Region: Iloilo City, Western Visayas</li>
+            <li>• Security: Strict CSP &amp; Sanitized DOM</li>
