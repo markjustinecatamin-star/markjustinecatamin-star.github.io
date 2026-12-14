@@ -8,7 +8,7 @@
   <meta name="keywords" content="Mark Justine G. Catamin, Mark Justine Catamin, West Visayas State University, Campus Journalist, Visual Artist, Iloilo City">
 
   <!-- Hardened Security Policy (Prevents XSS & Unauthorized Scripts) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://tailwindcss.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; img-src 'self' data: https://githubusercontent.com; connect-src 'self' https://github.com https://open-meteo.com https://dummyjson.com;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.githubusercontent.com; connect-src 'self' https://api.github.com https://api.open-meteo.com https://dummyjson.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- Google Knowledge Panel & Authorship Schema -->
@@ -19,7 +19,7 @@
     "name": "Mark Justine G. Catamin",
     "alternateName": "Mark Justine Catamin",
     "jobTitle": "Writer, Campus Journalist & Visual Artist",
-    "image": "https://github.io",
+    "image": "https://markjustinecatamin-star.github.io/portrait.jpg.webp",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "West Visayas State University"
@@ -29,16 +29,17 @@
       "name": "Iloilo City, Philippines"
     },
     "email": "mailto:markjustine.catamin@wvsu.edu.ph",
-    "url": "https://github.io",
+    "url": "https://markjustinecatamin-star.github.io/",
     "sameAs": [
       "https://linkedin.com",
       "https://instagram.com",
-      "https://github.com"
+      "https://github.com/markjustinecatamin-star"
     ]
   }
   </script>
 
-  <script src="https://tailwindcss.com"></script>
+  <!-- Tailwind CSS & Custom Font Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -52,26 +53,14 @@
       }
     }
   </script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
 
-  <style>
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-    .glass-card {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-  </style>
+  <!-- Google Fonts & Custom Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-600 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-sky-600 selection:text-white">
 
   <!-- Interactive Graphic Design Canvas -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -103,7 +92,7 @@
           Mark Justine G. Catamin
         </h1>
         <p id="cms-headline" class="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300">
-          Writer, Campus Journalist &amp; Visual Artist
+          Writer, Campus Journalist & Visual Artist
         </p>
         <p id="cms-bio" class="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
           College student at West Visayas State University in Iloilo City, Philippines. Exploring wisdom, storytelling, editorial illustration, and creative leadership.
@@ -112,7 +101,7 @@
         <!-- Dynamic Social & Contact Links -->
         <div class="pt-2 flex flex-wrap items-center gap-3" id="cms-actions">
           <a id="cms-email" href="mailto:markjustine.catamin@wvsu.edu.ph" class="px-5 py-2.5 rounded-lg bg-sky-800 hover:bg-sky-700 text-white font-medium text-sm shadow-sm transition">
-            Press &amp; Inquiries
+            Press & Inquiries
           </a>
           <div id="cms-socials" class="flex flex-wrap gap-2"></div>
         </div>
@@ -120,8 +109,8 @@
 
       <!-- Portrait Frame -->
       <div class="md:col-span-4 flex justify-center md:justify-end">
-        <div class="relative group w-60 h-60 sm:w-68 sm:h-68">
-          <div class="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-sky-600 via-indigo-500 to-amber-400 opacity-60 blur group-hover:opacity-90 transition duration-500"></div>
+        <div class="relative group w-60 h-60 sm:w-64 sm:h-64">
+          <div class="absolute -inset-1.5 rounded-2xl portrait-glow opacity-60 blur group-hover:opacity-90 transition duration-500"></div>
           <img id="cms-portrait" src="portrait.jpg.webp" alt="Mark Justine G. Catamin" class="relative w-full h-full object-cover rounded-2xl border-2 border-white dark:border-slate-800 shadow-xl bg-slate-200 dark:bg-slate-800">
         </div>
       </div>
@@ -145,7 +134,7 @@
     <!-- Highlights & Recognition Grid -->
     <section class="mb-16">
       <div class="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Milestones &amp; Recognition</h2>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Milestones & Recognition</h2>
         <span class="text-xs uppercase tracking-wider text-slate-400">Verified Record</span>
       </div>
       <div id="cms-highlights" class="grid sm:grid-cols-2 gap-5"></div>
@@ -155,7 +144,7 @@
     <section class="grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-8">
         <div class="flex items-center justify-between mb-5 border-b border-slate-200 dark:border-slate-800 pb-3">
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Live Dispatches &amp; Writings</h2>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Live Dispatches & Writings</h2>
           <span class="text-xs text-sky-700 dark:text-sky-400 font-medium">Live API Feed</span>
         </div>
         <div id="live-dispatches" class="space-y-4">
@@ -183,4 +172,19 @@
           <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400" id="api-stats-list">
             <li>• Domain: markjustinecatamin-star.github.io</li>
             <li>• Region: Iloilo City, Western Visayas</li>
-            <li>• Security: Strict CSP &amp; Sanitized DOM</li>
+            <li>• Security: Strict CSP & Sanitized DOM</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>© 2026 Mark Justine G. Catamin. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
