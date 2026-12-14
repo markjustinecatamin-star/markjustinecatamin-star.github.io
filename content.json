@@ -1,0 +1,36 @@
+{
+  "name": "Mark Justine G. Catamin",
+  "eyebrow": "Official Digital Headquarters",
+  "headline": "Writer, Campus Journalist & Visual Artist",
+  "bio": "College student at West Visayas State University in Iloilo City, Philippines. Exploring wisdom, storytelling, editorial illustration, and creative leadership.",
+  "portrait": "portrait.jpg.webp",
+  "email": "markjustine.catamin@wvsu.edu.ph",
+  "featuredQuote": "Much is given to him who seeks wisdom; much is required of him who bears it.",
+  "socials": [
+    { "label": "LinkedIn", "url": "https://linkedin.com" },
+    { "label": "Instagram", "url": "https://instagram.com" },
+    { "label": "GitHub", "url": "https://github.com" }
+  ],
+  "highlights": [
+    {
+      "tag": "Academic Distinction",
+      "title": "Senior High School Class Salutatorian",
+      "detail": "Graduated With High Honors, recognized for academic excellence and student leadership."
+    },
+    {
+      "tag": "Campus Journalism",
+      "title": "Multi-Awarded Writer & Correspondent",
+      "detail": "Winner in Column, News, Science, and Sports Writing (MAC JOURN 2024; DSPC 2023 Placer)."
+    },
+    {
+      "tag": "Visual & Multimedia Arts",
+      "title": "Editorial Cartoonist & Filmmaker",
+      "detail": "Division Champion and Regional Placer in Editorial Cartooning, Poster Design, and Short Film."
+    },
+    {
+      "tag": "Higher Education",
+      "title": "West Visayas State University",
+      "detail": "Active scholar and delegate in regional cultural and academic forums (PASUC NCAF 2026)."
+    }
+  ]
+}
