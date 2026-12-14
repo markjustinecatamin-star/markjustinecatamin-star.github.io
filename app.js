@@ -107,6 +107,8 @@ if (themeBtn) {
 // =========================================================
 // 3. ZERO-HARDCODING CMS LOADER (content.json)
 // =========================================================
+let pinnedDispatches = [];
+
 async function loadContentJSON() {
   try {
     const res = await fetch('content.json', { cache: 'no-cache' });
@@ -174,6 +176,11 @@ async function loadContentJSON() {
         grid.appendChild(card);
       });
     }
+
+    // Store pinned dispatches from content.json
+    if (Array.isArray(data.dispatches)) {
+      pinnedDispatches = data.dispatches;
+    }
   } catch (err) {
     console.warn('Using fallback HTML content.');
   }
@@ -221,6 +228,35 @@ async function loadTelemetry() {
 // =========================================================
 // 6. LIVE API #2: GITHUB ISSUES CMS & CREATOR STATS
 // =========================================================
+function createDispatchCard({ metaText, titleText, bodyText, imageSrc, imageAlt }) {
+  const article = document.createElement('article');
+  article.className = 'p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 shadow-sm';
+
+  if (imageSrc) {
+    const img = document.createElement('img');
+    img.src = imageSrc;
+    img.alt = imageAlt || titleText || 'Publication visual';
+    img.loading = 'lazy';
+    img.className = 'w-full max-h-80 object-contain rounded-xl mb-4 bg-slate-100/70 dark:bg-slate-800/60 p-2';
+    article.appendChild(img);
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'text-xs font-medium text-sky-700 dark:text-sky-400 mb-1.5';
+  meta.textContent = metaText;
+
+  const h3 = document.createElement('h3');
+  h3.className = 'font-serif text-xl font-bold mb-2';
+  h3.textContent = titleText;
+
+  const p = document.createElement('p');
+  p.className = 'text-sm text-slate-600 dark:text-slate-400 leading-relaxed whitespace-pre-line';
+  p.textContent = bodyText;
+
+  article.append(meta, h3, p);
+  return article;
+}
+
 async function loadGitHubLive() {
   const user = 'markjustinecatamin-star';
   const repo = 'markjustinecatamin-star.github.io';
@@ -241,62 +277,59 @@ async function loadGitHubLive() {
     }
   } catch {}
 
-  // Author-locked GitHub Issues CMS
+  container.replaceChildren();
+
+  // 1. Render pinned dispatches from content.json first
+  pinnedDispatches.forEach((d) => {
+    container.appendChild(
+      createDispatchCard({
+        metaText: d.meta || 'Featured • 2026',
+        titleText: d.title || '',
+        bodyText: d.body || '',
+        imageSrc: d.image || '',
+        imageAlt: d.imageAlt || d.title || ''
+      })
+    );
+  });
+
+  // 2. Append author-locked GitHub Issues CMS
   try {
     const res = await fetch(`https://api.github.com/repos/${user}/${repo}/issues?creator=${user}&state=open`);
     if (!res.ok) throw new Error('GitHub Issues API failed');
     const issues = await res.json();
-    container.replaceChildren();
 
     if (Array.isArray(issues) && issues.length > 0) {
       issues.forEach((issue) => {
         if (issue.user && issue.user.login === user) {
-          const article = document.createElement('article');
-          article.className = 'p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 shadow-sm';
-
-          const meta = document.createElement('div');
-          meta.className = 'text-xs font-medium text-sky-700 dark:text-sky-400 mb-1.5';
           const dateStr = new Date(issue.created_at).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric'
           });
           const label = Array.isArray(issue.labels) && issue.labels.length > 0 ? issue.labels[0].name : 'Dispatch';
-          meta.textContent = `${dateStr} • ${label}`;
 
-          const h3 = document.createElement('h3');
-          h3.className = 'font-serif text-xl font-bold mb-2';
-          h3.textContent = issue.title;
-
-          const p = document.createElement('p');
-          p.className = 'text-sm text-slate-600 dark:text-slate-400 leading-relaxed whitespace-pre-line';
-          p.textContent = issue.body || '';
-
-          article.append(meta, h3, p);
-          container.appendChild(article);
+          container.appendChild(
+            createDispatchCard({
+              metaText: `${dateStr} • ${label}`,
+              titleText: issue.title,
+              bodyText: issue.body || ''
+            })
+          );
         }
       });
-    } else {
-      const fallback = document.createElement('article');
-      fallback.className = 'p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 glass-card border border-slate-200 dark:border-slate-800 shadow-sm';
-
-      const meta = document.createElement('div');
-      meta.className = 'text-xs font-medium text-sky-700 dark:text-sky-400 mb-1.5';
-      meta.textContent = 'Pinned Philosophy • 2026';
-
-      const h3 = document.createElement('h3');
-      h3.className = 'font-serif text-xl font-bold mb-2';
-      h3.textContent = 'On Wisdom and Responsibility';
-
-      const p = document.createElement('p');
-      p.className = 'text-sm text-slate-600 dark:text-slate-400';
-      p.textContent = '“Much is given to him who seeks wisdom; much is required of him who bears it.” — Mark Justine G. Catamin';
-
-      fallback.append(meta, h3, p);
-      container.appendChild(fallback);
+    } else if (pinnedDispatches.length === 0) {
+      container.appendChild(
+        createDispatchCard({
+          metaText: 'Pinned Philosophy • 2026',
+          titleText: 'On Wisdom and Responsibility',
+          bodyText: '“Much is given to him who seeks wisdom; much is required of him who bears it.” — Mark Justine G. Catamin'
+        })
+      );
     }
   } catch {
-    container.textContent = 'Unable to reach live feed right now.';
+    if (pinnedDispatches.length === 0) {
+      container.textContent = 'Unable to reach live feed right now.';
+    }
   }
 }
 
@@ -329,7 +362,9 @@ if (refreshWisdomBtn) {
 // =========================================================
 // 8. INITIALIZE ALL MODULES
 // =========================================================
-loadContentJSON();
-loadTelemetry();
-loadGitHubLive();
-loadDailyWisdom();
+(async function init() {
+  await loadContentJSON();
+  loadTelemetry();
+  loadGitHubLive();
+  loadDailyWisdom();
+})();
